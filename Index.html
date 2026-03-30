@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Paris Fleur - تعلم الفرنسية بتصميم أنيق مستوحى من برج إيفل وزهور الكرز">
+    <title>Paris Fleur | تعلم الفرنسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==================================================================================
+           تصميم Paris Fleur - مع خلفية متحركة بالصور المرفوعة من جهاز المستخدم
+           ================================================================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* ========== المتغيرات ========== */
+        :root {
+            --bg-white: #FFFFFF;
+            --bg-cream: #FFF9F0;
+            --bg-soft: #FEFAF5;
+            --text-dark: #4A3728;
+            --text-soft: #8A6A52;
+            --text-light: #C6AA92;
+            --accent-peach: #F3C1A6;
+            --accent-rose: #FFB7C5;
+            --accent-gold: #E6B17E;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --border-light: rgba(255, 215, 200, 0.6);
+            --shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 18px 32px rgba(0, 0, 0, 0.08);
+            --transition: 0.3s ease;
+        }
+        
+        .night-mode {
+            --bg-white: #1A1A2E;
+            --bg-cream: #1E1E2E;
+            --bg-soft: #222236;
+            --text-dark: #EAEAEA;
+            --text-soft: #B8B8C8;
+            --text-light: #8A8AA0;
+            --accent-peach: #6A4A6A;
+            --accent-rose: #8A6A8A;
+            --accent-gold: #B89A6E;
+            --card-bg: rgba(30, 30, 46, 0.9);
+            --border-light: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+            --shadow-hover: 0 18px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            direction: rtl;
+            min-height: 100vh;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            transition: all var(--transition);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* ========== 1. الخلفية المتحركة بالصور المحلية ========== */
+        .slideshow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        
+        .bg-slide.active {
+            opacity: 1;
+        }
+        
+        /* الصور المرفوعة من جهاز المستخدم - بأسماء جديدة */
+        .bg-1 { background-image: url('photo1.jfif'); }
+        .bg-2 { background-image: url('photo2.jfif'); }
+        .bg-3 { background-image: url('photo3.jfif'); }
+        .bg-4 { background-image: url('photo4.jfif'); }
+        .bg-5 { background-image: url('photo5.jfif'); }
+        
+        /* تدرج شفاف فوق الخلفية لتحسين وضوح النصوص */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,245,235,0.7) 0%, rgba(255,230,215,0.6) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .night-mode .bg-overlay {
+            background: linear-gradient(135deg, rgba(26,26,46,0.8) 0%, rgba(90,124,158,0.4) 100%);
+        }
+        
+        /* ========== 2. زهور الكرز المتطايرة ========== */
+        .floating-cherries {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .cherry-flower {
+            position: absolute;
+            font-size: 22px;
+            opacity: 0.35;
+            animation: floatCherry linear forwards;
+        }
+        
+        @keyframes floatCherry {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* ========== 3. العناصر الزخرفية الثابتة ========== */
+        .deco-left {
+            position: fixed;
+            bottom: 5%;
+            left: 2%;
+            font-size: 100px;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 1;
+            transform: rotate(-10deg);
+        }
+        
+        .deco-right {
+            position: fixed;
+            top: 10%;
+            right: 2%;
+            font-size: 85px;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 1;
+            transform: rotate(15deg);
+        }
+        
+        .lamp-deco {
+            position: fixed;
+            bottom: 3%;
+            left: 3%;
+            font-size: 48px;
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .lamp-deco-right {
+            left: auto;
+            right: 3%;
+        }
+        
+        /* ========== 4. زر تبديل الوضع الليلي ========== */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-light);
+            border-radius: 60px;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .theme-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-soft);
+        }
+        
+        /* ========== 5. الحاوية الرئيسية ========== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* ========== 6. الهيدر ========== */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-icon {
+            font-size: 70px;
+            display: inline-block;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+            animation: gentleBounce 3s infinite;
+        }
+        
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 8px 0;
+        }
+        
+        .subtitle {
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+        
+        /* ========== 7. Card Swiper (بطاقات متحركة) ========== */
+        .swiper-container {
+            position: relative;
+            margin-bottom: 35px;
+        }
+        
+        .cards-swiper {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 15px 10px;
+            scrollbar-width: thin;
+            cursor: grab;
+        }
+        
+        .cards-swiper::-webkit-scrollbar {
+            height: 5px;
+        }
+        
+        .cards-swiper::-webkit-scrollbar-track {
+            background: var(--border-light);
+            border-radius: 10px;
+        }
+        
+        .cards-swiper::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 10px;
+        }
+        
+        .swiper-card {
+            min-width: 280px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 24px;
+            border: 1px solid var(--border-light);
+            transition: all var(--transition);
+            flex-shrink: 0;
+        }
+        
+        .swiper-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .swiper-card .card-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .swiper-card h3 {
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .swiper-card p {
+            color: var(--text-soft);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        
+        .swiper-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition);
+            z-index: 5;
+        }
+        
+        .swiper-nav:hover {
+            background: var(--accent-gold);
+            color: white;
+        }
+        
+        .swiper-prev { left: -10px; }
+        .swiper-next { right: -10px; }
+        
+        /* ========== 8. البطاقات الرئيسية ========== */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-light);
+            transition: all var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-right: 4px solid var(--accent-peach);
+            padding-right: 18px;
+        }
+        
+        /* ========== 9. حقول الإدخال ========== */
+        .input-group {
+            margin-bottom: 22px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1.5px solid var(--border-light);
+            border-radius: 60px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            transition: all 0.2s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(230, 177, 126, 0.2);
+        }
+        
+        .input-hint {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+        
+        /* ========== 10. الأزرار ========== */
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--accent-gold);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(230, 177, 126, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--accent-peach);
+            color: var(--text-dark);
+        }
+        
+        .btn-danger {
+            background: var(--accent-rose);
+            color: var(--text-dark);
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        /* ========== 11. قائمة الكلمات ========== */
+        .words-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .word-item {
+            background: var(--bg-white);
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-light);
+            transition: all 0.2s;
+        }
+        
+        .word-item:hover {
+            border-color: var(--accent-gold);
+            transform: translateX(-4px);
+        }
+        
+        .word-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .word-french {
+            font-weight: 700;
+            color: var(--accent-gold);
+            background: rgba(230, 177, 126, 0.15);
+            padding: 4px 16px;
+            border-radius: 40px;
+        }
+        
+        .word-arabic {
+            color: var(--text-soft);
+        }
+        
+        .word-date {
+            font-size: 0.7rem;
+            color: var(--text-light);
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 4px 12px;
+            border-radius: 30px;
+            transition: all 0.2s;
+        }
+        
+        .delete-btn:hover {
+            background: var(--accent-rose);
+            color: white;
+        }
+        
+        /* ========== 12. قسم التمرين ========== */
+        .quiz-area {
+            background: var(--card-bg);
+        }
+        
+        .question-box {
+            background: var(--bg-white);
+            border-radius: 36px;
+            padding: 32px 20px;
+            text-align: center;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-light);
+        }
+        
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .question-highlight {
+            color: var(--accent-gold);
+            font-weight: 700;
+            background: rgba(230, 177, 126, 0.15);
+            padding: 4px 14px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: var(--border-light);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-gold);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .result-box {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 28px;
+            text-align: center;
+            background: rgba(230, 177, 126, 0.1);
+        }
+        
+        /* ========== 13. تقرير النتائج ========== */
+        .report-card {
+            background: var(--card-bg);
+            border-radius: 36px;
+            padding: 28px;
+        }
+        
+        .score-circle {
+            text-align: center;
+            padding: 28px;
+            background: var(--bg-white);
+            border-radius: 32px;
+            margin-bottom: 24px;
+        }
+        
+        .score-percent {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+        
+        .report-section {
+            margin-bottom: 24px;
+            padding: 20px;
+            border-radius: 28px;
+        }
+        
+        .report-correct {
+            background: rgba(100, 150, 100, 0.15);
+            border-right: 4px solid #90be6d;
+        }
+        
+        .report-incorrect {
+            background: rgba(230, 177, 126, 0.15);
+            border-right: 4px solid var(--accent-gold);
+        }
+        
+        .report-item {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 28px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--bg-white);
+        }
+        
+        /* ========== 14. تذييل ========== */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-light);
+            font-size: 0.75rem;
+        }
+        
+        /* ========== 15. فئات مساعدة ========== */
+        .hidden {
+            display: none;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+        
+        .status-message {
+            position: fixed;
+            bottom: 25px;
+            left: 20px;
+            right: 20px;
+            max-width: 350px;
+            margin: 0 auto;
+            background: var(--accent-gold);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            text-align: center;
+            font-weight: 500;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+            display: none;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 20px 16px; }
+            h1 { font-size: 1.8rem; }
+            .swiper-card { min-width: 240px; }
+            .swiper-nav { width: 32px; height: 32px; }
+            .question-text { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== الخلفية المتحركة بالصور المحلية ========== -->
+    <div class="slideshow-bg">
+        <div class="bg-slide bg-1 active"></div>
+        <div class="bg-slide bg-2"></div>
+        <div class="bg-slide bg-3"></div>
+        <div class="bg-slide bg-4"></div>
+        <div class="bg-slide bg-5"></div>
+    </div>
+    <div class="bg-overlay"></div>
+    
+    <!-- ========== زهور الكرز المتطايرة ========== -->
+    <div class="floating-cherries" id="cherriesContainer"></div>
+    
+    <!-- ========== عناصر زخرفية ثابتة ========== -->
+    <div class="deco-left">🌸🌸</div>
+    <div class="deco-right">🌸🌸</div>
+    <div class="lamp-deco">💡</div>
+    <div class="lamp-deco lamp-deco-right">💡</div>
+    
+    <!-- ========== زر تبديل الوضع الليلي ========== -->
+    <div class="theme-toggle" id="themeToggle">
+        <span>☀️</span>
+        <span class="theme-text" id="themeLabel">الوضع النهاري</span>
+        <span>🌙</span>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo-icon">🗼</div>
+            <h1>Paris Fleur</h1>
+            <div class="subtitle">تعلَّم الفرنسية بأناقة باريسية</div>
+        </div>
+        
+        <!-- ========== Card Swiper (بطاقات متحركة) ========== -->
+        <div class="swiper-container">
+            <div class="cards-swiper" id="cardsSwiper">
+                <div class="swiper-card">
+                    <span class="card-icon">🗼</span>
+                    <h3>أجواء باريسية</h3>
+                    <p>تعلم الفرنسية وسط أجواء برج إيفل وزهور الكرز</p>
+                </div>
+                <div class="swiper-card">
+                    <span class="card-icon">📝</span>
+                    <h3>أضف كلماتك</h3>
+                    <p>أضف الكلمات الفرنسية وترجمتها العربية بسهولة</p>
+                </div>
+                <div class="swiper-card">
+                    <span class="card-icon">🎯</span>
+                    <h3>تمرين تفاعلي</h3>
+                    <p>اختبر نفسك مع تمرين ذكي يشمل كل كلماتك</p>
+                </div>
+                <div class="swiper-card">
+                    <span class="card-icon">💾</span>
+                    <h3>حفظ تلقائي</h3>
+                    <p>كلماتك محفوظة في متصفحك بشكل دائم</p>
+                </div>
+                <div class="swiper-card">
+                    <span class="card-icon">⌨️</span>
+                    <h3>لوحة مفاتيح ذكية</h3>
+                    <p>تتحول اللغة تلقائياً عند التركيز على الحقول</p>
+                </div>
+            </div>
+            <div class="swiper-nav swiper-prev" onclick="scrollSwiper(-1)">❮</div>
+            <div class="swiper-nav swiper-next" onclick="scrollSwiper(1)">❯</div>
+        </div>
+        
+        <div id="statusMessage" class="status-message"></div>
+        
+        <!-- ========== قسم إضافة الكلمات ========== -->
+        <div class="card" id="wordInputSection">
+            <div class="card-title">
+                <span>📝</span>
+                <span>إضافة كلمات جديدة</span>
+            </div>
+            <div class="input-group">
+                <label>🇫🇷 الكلمة الفرنسية</label>
+                <input type="text" id="frenchWord" placeholder="ex: bonjour, merci, amour" autocomplete="off" lang="fr">
+                <div class="input-hint">💡 عند التركيز، ستتحول لوحة المفاتيح إلى الفرنسية</div>
+            </div>
+            <div class="input-group">
+                <label>🇸🇦 الترجمة العربية</label>
+                <input type="text" id="arabicMeaning" placeholder="مثال: صباح الخير، شكراً، حب" autocomplete="off" lang="ar">
+                <div class="input-hint">💡 عند التركيز، ستتحول لوحة المفاتيح إلى العربية</div>
+            </div>
+            <button class="btn" onclick="addWord()">➕ إضافة الكلمة</button>
+            <div class="input-hint">⌨️ اضغط Enter للانتقال بين الحقول أو الإضافة</div>
+        </div>
+        
+        <!-- ========== قسم عرض الكلمات ========== -->
+        <div class="card" id="wordListSection">
+            <div class="card-title">
+                <span>📚</span>
+                <span>كلماتي الباريسية</span>
+                <span style="margin-right:auto; background:var(--accent-peach); padding:4px 12px; border-radius:40px; font-size:0.8rem;" id="wordCountBadge">0 كلمة</span>
+            </div>
+            <div class="words-list" id="wordsContainer">
+                <div class="empty-state">🌸 أضف كلمات فرنسية لتظهر هنا</div>
+            </div>
+        </div>
+        
+        <!-- ========== قسم بدء التمرين ========== -->
+        <div class="card" id="quizMainSection">
+            <div class="card-title">
+                <span>🎯</span>
+                <span>تمرين الذاكرة</span>
+            </div>
+            <select id="quizMode" style="width:auto; max-width:280px;">
+                <option value="ar-to-fr">عربي → فرنسي</option>
+                <option value="fr-to-ar">فرنسي → عربي</option>
+            </select>
+            <div class="btn-group">
+                <button class="btn" onclick="startQuiz()">🚀 بدء التمرين</button>
+                <button class="btn btn-secondary" onclick="exportWords()">💾 تصدير</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('importFileInput').click()">📤 استيراد</button>
+                <button class="btn btn-danger" onclick="clearAllWords()">🗑️ مسح الكل</button>
+            </div>
+            <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+        
+        <!-- ========== قسم التمرين ========== -->
+        <div class="card quiz-area hidden" id="quizArea">
+            <div class="card-title">
+                <span>🧠</span>
+                <span>تمرين التفاعلي</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="questionCounter">السؤال 1 من 0</div>
+            <div class="question-box">
+                <div class="question-text" id="question"></div>
+            </div>
+            <input type="text" id="answerInput" placeholder="اكتب إجابتك...">
+            <div class="btn-group">
+                <button class="btn" onclick="checkAnswer()">✅ تحقق</button>
+                <button class="btn btn-secondary" id="nextButton" style="display:none;" onclick="nextQuestion()">➡️ التالي</button>
+                <button class="btn btn-danger" onclick="endQuiz()">🚪 إنهاء</button>
+            </div>
+            <div id="result" class="result-box"></div>
+        </div>
+        
+        <!-- ========== تقرير النتائج ========== -->
+        <div id="quizReportSection" class="hidden">
+            <div class="card report-card">
+                <div class="card-title">
+                    <span>📊</span>
+                    <span>نتائج التمرين</span>
+                </div>
+                <div class="score-circle">
+                    <div class="score-percent" id="scorePercent">0%</div>
+                    <div id="scoreText">0 من 0 إجابة صحيحة</div>
+                </div>
+                <div class="report-section report-correct">
+                    <h4>✅ الإجابات الصحيحة (<span id="correctCount">0</span>)</h4>
+                    <div id="correctAnswersList"></div>
+                </div>
+                <div class="report-section report-incorrect">
+                    <h4>❌ الإجابات الخاطئة (<span id="incorrectCount">0</span>)</h4>
+                    <div id="incorrectAnswersList"></div>
+                </div>
+                <button class="btn btn-secondary" onclick="closeReport()">🔙 العودة</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🗼 باريس تنتظرك .. تعلَّم الفرنسية بأسلوب أنيق</p>
+            <p>📖 عدد الكلمات: <strong id="wordCount">0</strong></p>
+        </div>
+    </div>
+    
+    <script>
+        // ==================================================================================
+        // المتغيرات العامة
+        // ==================================================================================
+        let wordsList = [];
+        let quizWords = [];
+        let currentIndex = 0;
+        let currentMode = '';
+        let quizResults = { correct: [], incorrect: [] };
+        let isQuizActive = false;
+        let slideIndex = 0;
+        let slideInterval;
+        
+        // ==================================================================================
+        // 1. الخلفية المتحركة
+        // ==================================================================================
+        function startSlideshow() {
+            const slides = document.querySelectorAll('.bg-slide');
+            if (slides.length === 0) return;
+            slideInterval = setInterval(() => {
+                slides[slideIndex].classList.remove('active');
+                slideIndex = (slideIndex + 1) % slides.length;
+                slides[slideIndex].classList.add('active');
+            }, 6000);
+        }
+        
+        // ==================================================================================
+        // 2. زهور الكرز المتطايرة
+        // ==================================================================================
+        function createCherry() {
+            const container = document.getElementById('cherriesContainer');
+            if (!container) return;
+            const cherry = document.createElement('div');
+            cherry.className = 'cherry-flower';
+            const cherries = ['🌸', '🌼', '🌸', '🌺', '🌸', '🌷'];
+            cherry.textContent = cherries[Math.floor(Math.random() * cherries.length)];
+            cherry.style.left = Math.random() * 100 + '%';
+            cherry.style.animationDuration = 5 + Math.random() * 12 + 's';
+            cherry.style.fontSize = 16 + Math.random() * 20 + 'px';
+            container.appendChild(cherry);
+            setTimeout(() => cherry.remove(), 15000);
+        }
+        
+        // بدء إنشاء الزهور مع تأخير بسيط
+        setTimeout(() => {
+            setInterval(createCherry, 2000);
+        }, 1000);
+        
+        // ==================================================================================
+        // 3. تمرير البطاقات
+        // ==================================================================================
+        function scrollSwiper(direction) {
+            const container = document.getElementById('cardsSwiper');
+            if (!container) return;
+            const scrollAmount = 320;
+            container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+        
+        // ==================================================================================
+        // 4. دوال مساعدة
+        // ==================================================================================
+        function showMessage(msg, type) {
+            const el = document.getElementById('statusMessage');
+            if (!el) return;
+            el.textContent = msg;
+            el.style.display = 'block';
+            if (type === 'success') el.style.background = '#e6b17e';
+            else if (type === 'error') el.style.background = '#e0b89a';
+            else el.style.background = '#f3c1a6';
+            setTimeout(() => { el.style.display = 'none'; }, 2800);
+        }
+        
+        function updateCounters() {
+            const countSpan = document.getElementById('wordCount');
+            const badgeSpan = document.getElementById('wordCountBadge');
+            if (countSpan) countSpan.textContent = wordsList.length;
+            if (badgeSpan) badgeSpan.textContent = wordsList.length + ' كلمة';
+        }
+        
+        function saveToLocal() {
+            localStorage.setItem('paris_fleur_app', JSON.stringify(wordsList));
+            updateCounters();
+        }
+        
+        function loadFromLocal() {
+            const saved = localStorage.getItem('paris_fleur_app');
+            if (saved) {
+                try {
+                    wordsList = JSON.parse(saved);
+                    displayWordsList();
+                    updateCounters();
+                } catch(e) { wordsList = []; }
+            }
+        }
+        
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+        
+        // ==================================================================================
+        // 5. عرض قائمة الكلمات
+        // ==================================================================================
+        function displayWordsList() {
+            const container = document.getElementById('wordsContainer');
+            if (!container) return;
+            if (wordsList.length === 0) {
+                container.innerHTML = '<div class="empty-state">🌸 أضف كلمات فرنسية لتظهر هنا</div>';
+                return;
+            }
+            let html = '<ul style="list-style:none;">';
+            for (let w of wordsList) {
+                html += `
+                    <li class="word-item">
+                        <div class="word-content">
+                            <span class="word-french">${escapeHtml(w.french)}</span>
+                            <span class="word-arabic">${escapeHtml(w.arabic)}</span>
+                            <span class="word-date">📅 ${w.date || ''}</span>
+                        </div>
+                        <button class="delete-btn" onclick="deleteWord(${w.id})">🗑️</button>
+                    </li>
+                `;
+            }
+            html += '</ul>';
+            container.innerHTML = html;
+        }
+        
+        // ==================================================================================
+        // 6. إدارة الكلمات
+        // ==================================================================================
+        function addWord() {
+            const french = document.getElementById('frenchWord').value.trim();
+            const arabic = document.getElementById('arabicMeaning').value.trim();
+            if (!french || !arabic) { showMessage('املأ الحقلين', 'error'); return; }
+            if (wordsList.some(w => w.french === french.toLowerCase() && w.arabic === arabic)) {
+                showMessage('الكلمة موجودة', 'error'); return;
+            }
+            wordsList.unshift({
+                id: Date.now(),
+                french: french.toLowerCase(),
+                arabic: arabic,
+                date: new Date().toLocaleDateString('ar-EG')
+            });
+            saveToLocal();
+            displayWordsList();
+            document.getElementById('frenchWord').value = '';
+            document.getElementById('arabicMeaning').value = '';
+            document.getElementById('frenchWord').focus();
+            showMessage(`✅ تم إضافة: ${french}`, 'success');
+        }
+        
+        function deleteWord(id) {
+            if (!confirm('حذف الكلمة؟')) return;
+            wordsList = wordsList.filter(w => w.id !== id);
+            saveToLocal();
+            displayWordsList();
+            showMessage('✅ تم الحذف', 'success');
+        }
+        
+        function clearAllWords() {
+            if (wordsList.length === 0) { showMessage('لا توجد كلمات', 'error'); return; }
+            if (confirm(`🗼 مسح ${wordsList.length} كلمة؟`)) {
+                wordsList = [];
+                saveToLocal();
+                displayWordsList();
+                showMessage('✅ تم مسح الكل', 'success');
+            }
+        }
+        
+        // ==================================================================================
+        // 7. التمرين
+        // ==================================================================================
+        function startQuiz() {
+            currentMode = document.getElementById('quizMode').value;
+            if (wordsList.length < 2) { showMessage('أضف كلمتين على الأقل', 'error'); return; }
+            
+            quizWords = [...wordsList];
+            for (let i = quizWords.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [quizWords[i], quizWords[j]] = [quizWords[j], quizWords[i]];
+            }
+            currentIndex = 0;
+            quizResults = { correct: [], incorrect: [] };
+            isQuizActive = true;
+            
+            const sections = ['quizMainSection', 'wordInputSection', 'wordListSection'];
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            const reportSection = document.getElementById('quizReportSection');
+            if (reportSection) reportSection.classList.add('hidden');
+            const quizArea = document.getElementById('quizArea');
+            if (quizArea) quizArea.classList.remove('hidden');
+            const nextBtn = document.getElementById('nextButton');
+            if (nextBtn) nextBtn.style.display = 'none';
+            
+            showQuestion();
+        }
+        
+        function showQuestion() {
+            if (currentIndex >= quizWords.length) { showReport(); return; }
+            const w = quizWords[currentIndex];
+            const answerInput = document.getElementById('answerInput');
+            const questionDiv = document.getElementById('question');
+            if (!answerInput || !questionDiv) return;
+            
+            if (currentMode === 'ar-to-fr') {
+                answerInput.lang = 'fr';
+                questionDiv.innerHTML = `ما هي الترجمة الفرنسية لـ "<span class="question-highlight">${escapeHtml(w.arabic)}</span>"؟`;
+                answerInput.placeholder = "اكتب بالفرنسية...";
+            } else {
+                answerInput.lang = 'ar';
+                questionDiv.innerHTML = `ما هي ترجمة "<span class="question-highlight">${escapeHtml(w.french)}</span>"؟`;
+                answerInput.placeholder = "اكتب بالعربية...";
+            }
+            answerInput.value = '';
+            const resultDiv = document.getElementById('result');
+            if (resultDiv) resultDiv.innerHTML = '';
+            const nextBtn = document.getElementById('nextButton');
+            if (nextBtn) nextBtn.style.display = 'none';
+            const progress = (currentIndex / quizWords.length) * 100;
+            const fillDiv = document.getElementById('progressFill');
+            if (fillDiv) fillDiv.style.width = `${progress}%`;
+            const counterSpan = document.getElementById('questionCounter');
+            if (counterSpan) counterSpan.innerHTML = `🌹 السؤال ${currentIndex+1} من ${quizWords.length}`;
+            answerInput.focus();
+        }
+        
+        function checkAnswer() {
+            const user = document.getElementById('answerInput').value.trim().toLowerCase();
+            if (!user) { showMessage('اكتب إجابة', 'error'); return; }
+            const w = quizWords[currentIndex];
+            const resultDiv = document.getElementById('result');
+            let correct = false, correctAns = '';
+            
+            if (currentMode === 'ar-to-fr') {
+                correctAns = w.french;
+                correct = user === w.french.toLowerCase();
+            } else {
+                correctAns = w.arabic;
+                correct = user === w.arabic.toLowerCase();
+            }
+            
+            if (correct) {
+                quizResults.correct.push({ word: w, userAnswer: user });
+                if (resultDiv) resultDiv.innerHTML = `<div style="color:var(--accent-gold);">✅ صحيح! ${w.french} = ${w.arabic}</div>`;
+                if (resultDiv) resultDiv.style.background = 'rgba(230, 177, 126, 0.15)';
+            } else {
+                quizResults.incorrect.push({ word: w, userAnswer: user, correctAnswer: correctAns });
+                if (resultDiv) resultDiv.innerHTML = `<div style="color:var(--accent-rose);">❌ خطأ! الصحيح: ${correctAns}</div><div>${w.french} = ${w.arabic}</div>`;
+                if (resultDiv) resultDiv.style.background = 'rgba(255, 183, 197, 0.15)';
+            }
+            const nextBtn = document.getElementById('nextButton');
+            if (nextBtn) nextBtn.style.display = 'inline-block';
+        }
+        
+        function nextQuestion() { currentIndex++; showQuestion(); }
+        
+        function showReport() {
+            const quizArea = document.getElementById('quizArea');
+            if (quizArea) quizArea.classList.add('hidden');
+            const reportSection = document.getElementById('quizReportSection');
+            if (reportSection) reportSection.classList.remove('hidden');
+            const correct = quizResults.correct.length;
+            const total = quizWords.length;
+            const percent = total ? Math.round(correct/total*100) : 0;
+            const percentSpan = document.getElementById('scorePercent');
+            if (percentSpan) percentSpan.textContent = `${percent}%`;
+            const scoreSpan = document.getElementById('scoreText');
+            if (scoreSpan) scoreSpan.innerHTML = `${correct} من ${total} صحيحة`;
+            const correctCountSpan = document.getElementById('correctCount');
+            if (correctCountSpan) correctCountSpan.textContent = correct;
+            const incorrectCountSpan = document.getElementById('incorrectCount');
+            if (incorrectCountSpan) incorrectCountSpan.textContent = quizResults.incorrect.length;
+            
+            const correctList = document.getElementById('correctAnswersList');
+            if (correctList) {
+                correctList.innerHTML = quizResults.correct.length ? '' : '<div style="text-align:center;">لا توجد</div>';
+                quizResults.correct.forEach(r => {
+                    correctList.innerHTML += `<div class="report-item"><div>${r.word.french} - ${r.word.arabic}</div><small>✅ ${r.userAnswer}</small></div>`;
+                });
+            }
+            
+            const incorrectList = document.getElementById('incorrectAnswersList');
+            if (incorrectList) {
+                incorrectList.innerHTML = quizResults.incorrect.length ? '' : '<div style="text-align:center;">🎉 ممتاز!</div>';
+                quizResults.incorrect.forEach(r => {
+                    incorrectList.innerHTML += `<div class="report-item"><div>${r.word.french} - ${r.word.arabic}</div><div><small>❌ ${r.userAnswer}</small><br><small>✅ ${r.correctAnswer}</small></div></div>`;
+                });
+            }
+            isQuizActive = false;
+        }
+        
+        function closeReport() {
+            const reportSection = document.getElementById('quizReportSection');
+            if (reportSection) reportSection.classList.add('hidden');
+            const sections = ['quizMainSection', 'wordInputSection', 'wordListSection'];
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('hidden');
+            });
+        }
+        
+        function endQuiz() {
+            if (!isQuizActive) return;
+            if (confirm('إنهاء التمرين؟')) {
+                const quizArea = document.getElementById('quizArea');
+                if (quizArea) quizArea.classList.add('hidden');
+                const sections = ['quizMainSection', 'wordInputSection', 'wordListSection'];
+                sections.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.remove('hidden');
+                });
+                const reportSection = document.getElementById('quizReportSection');
+                if (reportSection) reportSection.classList.add('hidden');
+                isQuizActive = false;
+                showMessage('تم إنهاء التمرين', 'info');
+            }
+        }
+        
+        // ==================================================================================
+        // 8. تصدير واستيراد
+        // ==================================================================================
+        function exportWords() {
+            if (!wordsList.length) { showMessage('لا توجد كلمات', 'error'); return; }
+            const data = { version: '2.0', date: new Date().toISOString(), words: wordsList };
+            const link = document.createElement('a');
+            link.href = 'data:application/json,' + encodeURIComponent(JSON.stringify(data, null, 2));
+            link.download = `paris_fleur_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            showMessage('✅ تم التصدير', 'success');
+        }
+        
+        function setupImport() {
+            const input = document.getElementById('importFileInput');
+            if (!input) return;
+            input.addEventListener('change', e => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        const imported = data.words || data;
+                        if (!Array.isArray(imported)) throw new Error();
+                        let added = 0;
+                        imported.forEach(w => {
+                            if (w.french && w.arabic && !wordsList.some(ex => ex.french === w.french.toLowerCase() && ex.arabic === w.arabic)) {
+                                wordsList.push({ id: Date.now()+Math.random(), french: w.french.toLowerCase(), arabic: w.arabic, date: new Date().toLocaleDateString('ar-EG') });
+                                added++;
+                            }
+                        });
+                        if (added) { saveToLocal(); displayWordsList(); }
+                        showMessage(`✅ استورد ${added} كلمة`, 'success');
+                    } catch(err) { showMessage('❌ ملف غير صالح', 'error'); }
+                    input.value = '';
+                };
+                reader.readAsText(file);
+            });
+        }
+        
+        // ==================================================================================
+        // 9. أحداث لوحة المفاتيح
+        // ==================================================================================
+        function setupKeyboard() {
+            const fr = document.getElementById('frenchWord');
+            const ar = document.getElementById('arabicMeaning');
+            const ans = document.getElementById('answerInput');
+            if (fr) fr.addEventListener('focus', () => fr.lang = 'fr');
+            if (ar) ar.addEventListener('focus', () => ar.lang = 'ar');
+            if (fr) {
+                fr.addEventListener('keypress', e => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (fr.value.trim() && ar.value.trim()) addWord();
+                        else if (fr.value.trim()) ar.focus();
+                        else addWord();
+                    }
+                });
+            }
+            if (ar) {
+                ar.addEventListener('keypress', e => { if (e.key === 'Enter') { e.preventDefault(); addWord(); } });
+            }
+            if (ans) {
+                ans.addEventListener('keypress', e => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const nextBtn = document.getElementById('nextButton');
+                        if (nextBtn && nextBtn.style.display !== 'inline-block') checkAnswer();
+                    }
+                });
+            }
+        }
+        
+        // ==================================================================================
+        // 10. الوضع الليلي
+        // ==================================================================================
+        function toggleTheme() {
+            const isNight = document.body.classList.contains('night-mode');
+            if (isNight) {
+                document.body.classList.remove('night-mode');
+                const label = document.getElementById('themeLabel');
+                if (label) label.textContent = 'الوضع النهاري';
+                localStorage.setItem('paris_theme', 'light');
+            } else {
+                document.body.classList.add('night-mode');
+                const label = document.getElementById('themeLabel');
+                if (label) label.textContent = 'الوضع الليلي';
+                localStorage.setItem('paris_theme', 'dark');
+            }
+        }
+        
+        function loadTheme() {
+            if (localStorage.getItem('paris_theme') === 'dark') {
+                document.body.classList.add('night-mode');
+                const label = document.getElementById('themeLabel');
+                if (label) label.textContent = 'الوضع الليلي';
+            }
+        }
+        
+        // ==================================================================================
+        // 11. التشغيل
+        // ==================================================================================
+        window.onload = function() {
+            startSlideshow();
+            loadTheme();
+            loadFromLocal();
+            setupImport();
+            setupKeyboard();
+            // إضافة بعض الزهور فوراً
+            for(let i = 0; i < 10; i++) setTimeout(() => createCherry(), i * 300);
+            
+            // إضافة مستمع لزر التبديل
+            const toggleBtn = document.getElementById('themeToggle');
+            if (toggleBtn) toggleBtn.addEventListener('click', toggleTheme);
+        };
+        
+        // ربط الدوال بالنطاق العام
+        window.addWord = addWord;
+        window.deleteWord = deleteWord;
+        window.clearAllWords = clearAllWords;
+        window.startQuiz = startQuiz;
+        window.checkAnswer = checkAnswer;
+        window.nextQuestion = nextQuestion;
+        window.endQuiz = endQuiz;
+        window.exportWords = exportWords;
+        window.closeReport = closeReport;
+        window.scrollSwiper = scrollSwiper;
+    </script>
+</body>
+</html>
